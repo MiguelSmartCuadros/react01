@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Los datos semiautomáticos de un commit se almacenan en el archivo .gitconfig que está a nivel de la raíz del proyecto. Almancena este archivo los datos que le pasamos a través de los comandos git config --global user.email "Your Email" y git config --global user.name "Your Name"  y el comand -->
+
+
+    <!-- Para conectar este repo local con un repo remoto hago lo siguiente: 
+
+    El primer bloque de código se usa para cuando no tenemos un repositorio local y queremos clonar uno remoto. El segundo bloque de código se usa cuando ya tenemos un repositorio local y queremos conectarlo a un remoto.
+
+    - A través de una llave SSH (más seguro): Consiste en una llave pública y una llave privada. La llave pública se sube a la plataforma remota (GitHub, GitLab, Bitbucket, etc) y la llave privada se queda en nuestro equipo local. De esta forma, cuando hacemos push o pull, el sistema verifica que la llave privada coincide con la pública y nos permite el acceso.
+
+    Se compone de dos archivos: Uno es la llave pública (id_rsa.pub) y otro es la llave privada (id_rsa). La llave pública se sube a la plataforma remota (GitHub, GitLab, Bitbucket, etc) y la llave privada se queda en nuestro equipo local. De esta forma, cuando hacemos push o pull, el sistema verifica que la llave privada coincide con la pública y nos permite el acceso.
+
+    Esto funciona porque se da una comunicación entre mi repositorio local y el remoto a través de un canal seguro que utiliza criptografía asimétrica. GitHub tiene la llave pública y mi equipo local tiene la llave privada. Cuando intento hacer push o pull, GitHub envía un desafío que solo puede ser resuelto con la llave privada. Si mi equipo local puede resolver el desafío, GitHub sabe que tengo la llave privada correcta y me permite el acceso.
+
+    Cómo puedo generar esta llave SSH:
+
+    1. Generar llaves SSH en mi equipo local 
+
+    Documentación oficial de GitHub: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
+
+    ssh-keygen -t ed25519 -C "your_email@example.com" -> Lo más recomendable es usarlo en GitBash si estás en Windows. En MacOS y Linux puedes usar la terminal.
+
+    Ejecutar el comando y crear la frase de paso (opcional) y dejarla guardada en la ruta predeterminada (C:/Users/tu-usuario/.ssh/id_ed25519 en Windows o /home/tu-usuario/.ssh/id_ed25519 en MacOS/Linux)
+
+    La ruta en Mac y Linux es /home/tu-usuario/.ssh/id_ed25519.pub
+
+    Allí se verán dos archivos de texto: id_ed25519 (llave privada) y id_ed25519.pub (llave pública)
+
+    Se pueden abrir tanto con un editor de texto como con el comando cat en la terminal: cat ~/.ssh/id_ed25519.pub
+
+    En GitHub voy al menú de la izquierda y en "SSH and GPG keys" hago clic en "New SSH key" y pego el contenido del archivo id_ed25519.pub Le doy agregar una SSH key y listo.
+
+    Luego entonces yo podría usar mi clave SSH para conectarme a cualquier repositorio remoto que tenga asociado esa clave pública. Usando el comando:
+    git remote add origin (llave SSH)
+
+    Siempre la primera vez que haga push o pull me va a pedir que acepte la conexión. y que ingrese la frase de paso (si es que la creé).
+
+
+    2. Añadir la llave pública a mi cuenta de GitHub: 
+
+    Documentación oficial de GitHub: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account
+
+
+
+
+    - A través de HTTPS (menos seguro)
+
+
+    ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    
+    
+    -->
+</body>
+</html>
